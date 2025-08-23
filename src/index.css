@@ -3,10 +3,6 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -28,8 +24,67 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+
+  transition: background 0.3s, color 0.3s;
 }
 
+/* ---------------- LIGHT MODE ---------------- */
+body.light {
+  background: #f8fafc;
+  color: #111827;
+}
+
+body.light button {
+  background-color: #f9f9f9;
+  color: #111827;
+}
+
+body.light .card {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+body.light .header {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+}
+
+body.light .table th,
+body.light .table td {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ---------------- DARK MODE ---------------- */
+body.dark {
+  background: #111827;
+  color: #f9fafb;
+}
+
+body.dark button {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark .card {
+  background: #1f2937;
+  color: #f9fafb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
+
+body.dark .header {
+  background: #1f2937;
+  color: #f9fafb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+}
+
+body.dark .table th,
+body.dark .table td {
+  border-bottom: 1px solid #374151;
+}
+
+/* ---------------- GENERIC ELEMENTS ---------------- */
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
@@ -42,9 +97,8 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: border-color 0.25s, background 0.3s, color 0.3s;
 }
 button:hover {
   border-color: #646cff;
@@ -54,15 +108,17 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.card {
+  border-radius: 12px;
+  padding: 16px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 8px;
 }

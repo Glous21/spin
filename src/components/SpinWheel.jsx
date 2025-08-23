@@ -110,7 +110,7 @@ export default function SpinWheel({ prizes, onWin }){
 
   }, [segments, logo])
 
-  const handleSpin = async () => {
+      const handleSpin = async () => {
     if (spinning || !segments.length) return
     const candidate = weightedPick(segments)
     if (!candidate){
@@ -168,35 +168,19 @@ export default function SpinWheel({ prizes, onWin }){
             transition: spinning ? 'transform 4s cubic-bezier(.17,.67,.3,1.02)' : 'none'
           }}
         />
-        {/* pointer */}
+        {/* hanya pointer hitam saja - hapus semua pointer lain */}
         <div 
-          className="pointer" 
           style={{
             position:'absolute',
             top:'50%',
-            right:'-22px',
+            right:'-20px',
             transform:'translateY(-50%)',
             width:0,
             height:0,
-            borderTop:'20px solid transparent',
-            borderBottom:'20px solid transparent',
-            borderLeft:'34px solid #111827',
-            filter:'drop-shadow(0 0 4px rgba(0,0,0,.5))',
-            zIndex:10
-          }}
-        ></div>
-        <div
-          style={{
-            position:'absolute',
-            top:'50%',
-            right:'8px',
-            transform:'translateY(-50%)',
-            width:'14px',
-            height:'14px',
-            background:'#fbbf24',
-            border:'2px solid #111827',
-            borderRadius:'50%',
-            zIndex:11
+            borderTop:'15px solid transparent',
+            borderBottom:'15px solid transparent',
+            borderRight:'30px solid #111827',
+            zIndex:20
           }}
         ></div>
       </div>
@@ -211,4 +195,4 @@ export default function SpinWheel({ prizes, onWin }){
       </button>
     </div>
   )
-}
+} 

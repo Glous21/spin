@@ -13,7 +13,7 @@ export default function Login({ onLogin }) {
     setShowError(false);
     
     // Simulate loading delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise(resolve => setTimeout(resolve, 1000)); 
     
     if (username === "admin" && password === "admin123") {
       onLogin({ username, kodeLayanan: "Malang" });
